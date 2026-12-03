@@ -1,0 +1,37 @@
+name: Release MacFold
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build MacFold.app
+        env:
+          CREATE_ZIP: "1"
+        run: |
+          chmod +x scripts/build.sh
+          ./scripts/build.sh
+
+      # İleride Apple Developer Program üyeliği eklendiğinde:
+      # Repository Secrets -> DEVELOPER_ID_CERT_P12, DEVELOPER_ID_CERT_PASSWORD,
+      # APPLE_ID, APPLE_TEAM_ID, APPLE_APP_PASSWORD tanımlanarak notarization aktif edilebilir.
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            build/MacFold-*.zip
+            build/MacFold-*.zip.sha256
