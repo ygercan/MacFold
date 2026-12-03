@@ -18,6 +18,14 @@ MacBook kapak menteşesi açısına göre ekranı gerçek zamanlı olarak **Gaus
 - Apple Silicon MacBook (menteşe açısı sensörlü)
 - macOS 13.0 veya üzeri
 
+## Kurulum (Homebrew)
+
+```bash
+brew install --cask --no-quarantine ygercan/tap/macfold
+```
+
+> Veya [GitHub Releases](https://github.com/ygercan/MacFold/releases) sayfasından son `.zip` paketini indirip `MacFold.app` dosyasını **Uygulamalar** klasörüne taşıyabilirsiniz.
+
 ## Derleme ve Çalıştırma
 
 ```bash
