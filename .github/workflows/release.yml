@@ -23,10 +23,6 @@ jobs:
           chmod +x scripts/build.sh
           ./scripts/build.sh
 
-      # İleride Apple Developer Program üyeliği eklendiğinde:
-      # Repository Secrets -> DEVELOPER_ID_CERT_P12, DEVELOPER_ID_CERT_PASSWORD,
-      # APPLE_ID, APPLE_TEAM_ID, APPLE_APP_PASSWORD tanımlanarak notarization aktif edilebilir.
-
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2

@@ -33,23 +33,6 @@ brew install --cask --no-quarantine ygercan/tap/macfold
 open build/MacFold.app
 ```
 
-Dağıtım paketi (`.zip` + `.sha256`) üretmek için:
-
-```bash
-CREATE_ZIP=1 ./scripts/build.sh
-```
-
-Apple Developer Program sertifikasıyla imzalamak için:
-
-```bash
-SIGN_IDENTITY="Developer ID Application: Ad Soyad (TEAMID)" CREATE_ZIP=1 ./scripts/build.sh
-```
-
-## Güncelleme & Dağıtım Altyapısı
-
-- `v*` etiketi (ör. `git tag v1.0.0 && git push --tags`) atıldığında `.github/workflows/release.yml` otomatik olarak `MacFold.app` derler ve GitHub Release paketini oluşturur.
-- İleride Apple Developer Program üyeliği ile **Developer ID + Notarization** ve **Sparkle** otomatik güncelleme eklenmeye hazırdır.
-
 ## Neden Mac App Store'da Değil?
 
 MacFold; gerçek pencere bulanıklığı, donanımsal ekran parlaklığı ve menteşe HID sensörü için App Sandbox dışında kalan sistem API'lerini kullanır. Teknik detaylar için [ARCHITECTURE.md](ARCHITECTURE.md) dosyasına bakabilirsiniz.
