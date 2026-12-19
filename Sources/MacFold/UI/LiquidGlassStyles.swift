@@ -20,7 +20,7 @@ extension View {
                 )
                 .overlay(
                     ConcentricRectangle(corners: .concentric(minimum: .fixed(10)), isUniform: true)
-                        .strokeBorder(tint.opacity(strokeOpacity), lineWidth: 0.5)
+                        .stroke(tint.opacity(strokeOpacity), lineWidth: 0.5)
                 )
         } else {
             self
